@@ -1,7 +1,11 @@
 Welcome to the cmu-mscf-2026 wiki!
-  # Quantit × CMU MSCF Capstone — Team Wiki
+   # Quantit × CMU MSCF Capstone — Team Wiki
 
-  This wiki is the team's. Write freely: no pull request, no review, no waiting on anyone. Notes, derivations, half-finished arguments, things you had to look up twice — all of it belongs here rather than in a private file.
+  This wiki is the team's. Write freely: no pull request, no review, no
+  waiting on
+  anyone. Notes, derivations, half-finished arguments, things you had to look
+  up
+  twice — all of it belongs here rather than in a private file.
 
   The rule of thumb for where something goes:
 
@@ -22,8 +26,11 @@ Welcome to the cmu-mscf-2026 wiki!
 
   ## Pages
 
-  - **[Academic references](Academic-References)** — the wide reading list: harnessing, prompting, quant finance, autonomous research, research
+  - **[Academic references](Academic-References)** — the wide reading list:
+    harnessing, prompting, quant finance, autonomous research, research
   integrity.
-    The repo's [`docs/reading_list.md`](../blob/main/docs/reading_list.md) is the narrow week-1 version.
+    The repo's [`docs/reading_list.md`](../blob/main/docs/reading_list.md) is
+  the
+    narrow week-1 version.
 
   Add pages as you need them. 
