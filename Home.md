@@ -18,6 +18,8 @@ Only the last row needs review. Everything above it is yours to post.
 
 ## Pages
 
+- **[GitHub, A to Z](GitHub,-A-to-Z)** — where things live, which door to use for
+  what, and the pull-request loop end to end. Read this before your first PR.
 - **[Academic references](Academic-References)** — the wide reading list:
   harnessing, prompting, quant finance, autonomous research, research integrity.
   The repo's [`docs/reading_list.md`](../blob/main/docs/reading_list.md) is the
