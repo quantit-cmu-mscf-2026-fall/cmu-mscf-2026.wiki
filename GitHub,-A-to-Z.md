@@ -8,7 +8,6 @@
 
 ---
 
-
 ## A · What exists
 
 Everything lives in one GitHub organization: **`quantit-cmu-mscf-2026-fall`**.
@@ -16,8 +15,8 @@ You are all in the **`cmu-2026`** team, which is what grants you access.
 
 | Repo | Visibility | What it's for |
 |---|---|---|
-| **`capstone-starter`** | Public, MIT | The research kit: backtest engine, multiple-testing tools, synthetic data, examples, CI. Your code goes here. |
-| **`cmu-mscf-2026`** | Team | Your team's home: the wiki, discussions, paper rounds, planning. |
+| **`capstone-starter`** | Public, MIT | The research kit: backtest engine, multiple-testing tools, synthetic data, examples, CI. Read it and reuse it; your work does not go here. |
+| **`cmu-mscf-2026`** | Team | Your team's home: code by pull request, paper rounds and topics as issues, discussions, wiki. Everything you make lands here. |
 | **`session-archive`** | Private | Automated capture only. You never open a PR here. |
 
 **The wiki is on `cmu-mscf-2026`**, not on the starter. If a link takes you to an empty
@@ -33,7 +32,7 @@ wiki on `capstone-starter`, you followed a stale link — the real one is
    the repos 404 for you — GitHub does not say "no permission", it says "not found". A 404
    here almost always means an unaccepted invite, not a broken link.
 2. **Check you're in the team.** Open the org page → *People*. You should see yourself.
-3. **Confirm you can write.** Open `capstone-starter` — if you see a *Fork* button but no
+3. **Confirm you can write.** Open `cmu-mscf-2026` — if you see a *Fork* button but no
    green *Code → branch* affordances, ping in the channel. Write access is what lets you
    push a branch directly instead of forking.
 4. **Turn on 2FA** if you haven't. The org requires it and you'll be locked out mid-week
@@ -90,11 +89,11 @@ to be done in order.
 
 ## D · Clone and prove the environment works
 
-Follow `GETTING_STARTED.md` in `capstone-starter` — Steps 1 through 3. In short:
+Follow `GETTING_STARTED.md` in `cmu-mscf-2026` — Steps 1 through 3. In short:
 
 ```bash
-gh repo clone quantit-cmu-mscf-2026-fall/capstone-starter
-cd capstone-starter
+gh repo clone quantit-cmu-mscf-2026-fall/cmu-mscf-2026
+cd cmu-mscf-2026
 # follow the setup section of README.md
 pytest -m "not network"
 ```
@@ -219,8 +218,6 @@ strategy goes live on paper.
 
 ## J · The weekly rhythm
 
-- **Sync: Tuesday and Thursday, 09:00–11:45 KST.** That's the window your team gave us.
-- **Class: Monday and Wednesday, 15:00–16:30 ET.**
 - **Paper round, weekly.** Each of you brings one paper on autonomous scientific research,
   as a one-pager and five minutes: ① what it claims ② if it's right, what we'd do
   differently ③ the smallest experiment that would tell. Post it as a *Paper round* issue —
@@ -236,7 +233,7 @@ take a position.
 ## K · Cheat sheet
 
 ```bash
-gh repo clone quantit-cmu-mscf-2026-fall/capstone-starter
+gh repo clone quantit-cmu-mscf-2026-fall/cmu-mscf-2026
 git switch main && git pull
 git switch -c yourname/topic
 
@@ -249,6 +246,12 @@ gh pr view --web      # open it in the browser
 
 gh issue list         # what's open
 gh issue create       # pick a template
+
+git stash push -m "wip: purged cv"     # park it; git stash pop to resume
+git log -S"shift(1)" --oneline         # which commits touched the lookahead guard
+git bisect run pytest -q tests/        # find the commit that broke the number
+git worktree add ../topic -b yourname/topic
+gh run view --log-failed               # read CI's first error, not its last line
 ```
 
 ---
@@ -267,3 +270,90 @@ course, and a blocker you sat on quietly for two days is two days nobody could h
 
 ---
 
+## M · Beyond the basics
+
+Week 2 covered the loop: branch, change, PR, review. These six are what separate someone who
+*uses* git from someone the team can hand a broken branch to. Each has one reason it matters
+for this project in particular.
+
+### M.1 · Undo safely — there are three different "undo"s
+
+| Situation | Command | Note |
+|---|---|---|
+| Uncommitted change, want it gone | `git restore <file>` · `git restore --staged <file>` | working tree · unstage |
+| Committed on your branch, not pushed | `git reset --soft HEAD~1` | keeps the work, re-commit it |
+| Pushed, or anyone else has it | **`git revert <sha>`** | a new commit that undoes; never rewrite shared history |
+| "I lost a commit" | `git reflog` → `git switch -c rescue <sha>` | every HEAD position for ~90 days |
+| Park work to look at something else | `git stash push -m "wip: purged cv"` · `git stash pop` | |
+
+Why here: a backtest result you cannot get back is a trial you cannot count.
+
+### M.2 · Archaeology — who changed what, and when
+
+```bash
+git log -S"shift(1)" --oneline                 # commits that added or removed a string
+git blame -w -L 40,60 capstone/backtest.py     # line-level authorship, whitespace ignored
+git log --follow -p -- capstone/evaluate.py    # history across renames
+gh pr list --search "deflated" --state all     # the PR is where the seed and trial count live
+gh pr view <n> --comments
+```
+
+When a number changes and nobody knows why, the answer is in a commit or a PR description, and it
+takes two minutes to find. Start there before re-running anything.
+
+### M.3 · Bisect — find the commit that broke the number
+
+```bash
+git bisect start
+git bisect bad                         # this commit: the null experiment now "finds" signals
+git bisect good <known-good-sha>       # a commit you know was right
+git bisect run pytest -q tests/test_synth.py
+git bisect reset
+```
+
+One test that encodes "the gate says nothing on signal-free data" turns bisect into an automatic
+detective. That is the second reason to write that test in week 3.
+
+### M.4 · Parallel work — worktrees, and agent sessions that do not collide
+
+```bash
+git worktree add ../cmu-purged-cv -b yourname/purged-cv    # a second checkout, own branch
+claude --worktree purged-cv                                # the same thing, driven by the agent
+git worktree list
+git worktree remove ../cmu-purged-cv
+```
+
+Two sessions editing one checkout overwrite each other; two worktrees do not. This is also how
+you review a teammate's PR (`gh pr checkout <n>`) without losing your own place.
+
+Keeping a branch current: `git fetch && git rebase origin/main`, then `git push --force-with-lease`
+on **your own branch only**. Merge commits inside a feature branch make the PR diff unreadable;
+a rebase keeps the diff equal to your change. Atomic commits come from `git add -p`.
+
+### M.5 · Git hooks and Claude Code hooks are different tools
+
+**Git hooks** run at git events. The `pre-commit` framework runs ruff before every commit, so CI
+never sees a lint failure:
+
+```bash
+pip install pre-commit && pre-commit install     # with a .pre-commit-config.yaml naming ruff
+```
+
+**Claude Code hooks** (`.claude/settings.json`) run at agent events: block a write, log a run.
+The "no `run_id`, no execution" rule belongs here, not in git — git never sees a run.
+
+The rule: if it must be true of every *commit*, a git hook or CI. If it must be true of every
+*agent action*, a Claude Code hook. `CLAUDE.md` is advisory; both kinds of hook are not.
+
+### M.6 · Reading CI when it is red
+
+```bash
+gh pr checks                       # which job failed
+gh run view <run-id> --log-failed  # the log, failures only — read the FIRST error
+```
+
+Reproduce with CI's own command, not your shortcut — the difference between the two is usually
+the bug: `ruff check . && ruff format --check . && pytest -q -m "not network"`. And remember
+what green means: CI checks that the code runs, not that the trial count is right.
+
+---
