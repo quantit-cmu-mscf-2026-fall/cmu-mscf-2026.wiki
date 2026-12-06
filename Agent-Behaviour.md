@@ -74,13 +74,22 @@ Both studies use synthetic panels: one with a planted factor and one pure noise.
 
 Across v2-v7, 56 families with p < 0.10 collapse to 29 distinct ideas, against about 26.5 expected by chance. At p < 0.05 there are 18, against about 13 expected; at p < 0.01, 2, against 2.7-5.6 expected. The best near-miss is gross profitability (p 0.008), which also led v8a.
 
-## AI-only benchmark (running)
+## AI-only benchmark
 
-This asks what human paper selection adds. The same pipeline, budget and gate are run with:
+What does human paper selection add? The same pipeline, gate and model budget were run on four inputs, over 2003-2020 on the S&P 500. Edge is an arm's median variant gross Sharpe minus its median on 10 placebo panels.
 
-- human-chosen papers (126);
-- AI-chosen papers (136);
-- no papers at all (136 "own knowledge" slots);
-- 19 canonical signals.
+| Arm | Variants / families | Edge (90% interval) | Median net Sharpe | Near-miss ideas, p < 0.10 (chance) | Cost |
+|---|---|---|---|---|---|
+| Human-chosen papers (126) | 1,023 / 262 | 0.089 (0.043 to 0.129) | 0.065 | 24 (13.1) | $37 |
+| AI-chosen papers (136) | 901 / 241 | 0.054 (0.012 to 0.089) | 0.028 | 10 (13.3) | $20 |
+| No papers (136 "own knowledge" slots) | 301 / 153 | 0.043 (0.038 to 0.064) | 0.068 | 1 (2.2) | $18 |
+| 19 canonical signals | 19 / 19 | -0.010 (-0.102 to 0.144) | 0.016 | 1 (1.5) | none |
 
-The runs are done, and the placebo seeds and pooled gate are computing. Results will be added here. The study is descriptive: at this size it cannot detect small differences between the arms.
+- Human minus AI-chosen papers: Edge +0.035 (90% interval -0.027 to 0.094).
+- Human minus no papers: Edge +0.046 (90% interval -0.010 to 0.084).
+- No family passed the gate in any arm, or in the pooled gate over all four (0 of 241 families, 4,495 trials).
+- The human and AI-chosen arms produced about the same number of distinct ideas (131 and 133). The no-papers arm produced 22.
+- Notes:
+  - The no-papers arm hit its call cap partway through, and its deepen step got no calls.
+  - The canonical signals did not exactly reproduce an earlier battery's series.
+  - 42 of the AI-chosen papers had only a title and date.
