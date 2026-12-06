@@ -60,3 +60,11 @@ Romano-Shaikh-Wolf (2008) bootstrap step-down FDR, B = 47,519. The size check pa
 
 - The 2021-2025 holdout was opened once (2026-11-20) for two v5/v7 strategies, so it is no longer a clean final test.
 - v11's side versions (other trading engines, portfolio sizes, cost scalings) are run after the main result and are reported without inference.
+
+## More results
+
+- [[Validation and Gate Tests|Validation-and-Gate-Tests]]: placebo runs, gate calibration and power, reproducing the literature, the JKP characteristics through the gate, the holdout look.
+- [[Strategy Construction and Costs|Strategy-Construction-and-Costs]]: costs before and after 2003, trading controls, combiners, themes and regime overlays, allocation, what the books hold.
+- [[Agent Behaviour|Agent-Behaviour]]: the judge, search bias, decay after publication, steering the search, near-miss dedup, the AI-only benchmark.
+- [[Papers and Tagging|Papers-and-Tagging]]: paper sets, Jev vs Haiku tagging, alpha-first screening.
+- [[Audits and Known Issues|Audits-and-Known-Issues]]: the bugs found and fixed, and which older numbers were never re-scored.
